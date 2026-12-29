@@ -1,0 +1,83 @@
+{
+  "trained_on": "2026-11-22T18:08:44",
+  "quick_mode": false,
+  "tensorflow_version": "2.15.1",
+  "dataset": "FER-2013 (48x48 grayscale, 7 classes)",
+  "train_images_per_class": {
+    "angry": 3995,
+    "disgust": 436,
+    "fear": 4097,
+    "happy": 7215,
+    "neutral": 4965,
+    "sad": 4830,
+    "surprise": 3171
+  },
+  "validation_split": 0.1,
+  "max_epochs": 30,
+  "epochs_run": 30,
+  "best_epoch": 28,
+  "best_validation_accuracy": 0.5811846852302551,
+  "test_images": 7178,
+  "test_accuracy": 0.5650599052660908,
+  "per_class": {
+    "angry": {
+      "precision": 0.3975826972010178,
+      "recall": 0.6524008350730689,
+      "f1-score": 0.49407114624505927,
+      "support": 958.0
+    },
+    "disgust": {
+      "precision": 0.3956043956043956,
+      "recall": 0.32432432432432434,
+      "f1-score": 0.3564356435643564,
+      "support": 111.0
+    },
+    "fear": {
+      "precision": 0.44339622641509435,
+      "recall": 0.1376953125,
+      "f1-score": 0.21013412816691504,
+      "support": 1024.0
+    },
+    "happy": {
+      "precision": 0.8796484110885734,
+      "recall": 0.7333709131905298,
+      "f1-score": 0.799877036581617,
+      "support": 1774.0
+    },
+    "neutral": {
+      "precision": 0.4718785151856018,
+      "recall": 0.6804541768045418,
+      "f1-score": 0.5572899368980405,
+      "support": 1233.0
+    },
+    "sad": {
+      "precision": 0.4761421319796954,
+      "recall": 0.37610264635124296,
+      "f1-score": 0.42025089605734767,
+      "support": 1247.0
+    },
+    "surprise": {
+      "precision": 0.675392670157068,
+      "recall": 0.776173285198556,
+      "f1-score": 0.7222844344904815,
+      "support": 831.0
+    },
+    "accuracy": 0.5650599052660908,
+    "macro avg": {
+      "precision": 0.5342350068044924,
+      "recall": 0.5257887847774663,
+      "f1-score": 0.5086204602862596,
+      "support": 7178.0
+    },
+    "weighted avg": {
+      "precision": 0.5817995382632904,
+      "recall": 0.5650599052660908,
+      "f1-score": 0.5514702492780031,
+      "support": 7178.0
+    }
+  },
+  "notes": [
+    "Test set used only for this final evaluation.",
+    "FER-2013 labels are noisy; webcam faces differ from FER-2013 images, so live accuracy can be lower than test accuracy."
+  ]
+}

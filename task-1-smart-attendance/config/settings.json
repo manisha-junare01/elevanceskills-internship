@@ -1,0 +1,33 @@
+{
+  "attendance_window": {
+    "start_time": "11:00",
+    "end_time": "12:20"
+  },
+  "camera_index": 0,
+  "face_detection": {
+    "scale_factor": 1.2,
+    "min_neighbors": 5,
+    "min_face_size": 80
+  },
+  "face_recognition": {
+    "image_size": 200,
+    "images_per_student": 50,
+    "confidence_threshold": 80.0,
+    "test_split": 0.2
+  },
+  "emotion": {
+    "enabled": true,
+    "image_size": 48
+  },
+  "paths": {
+    "student_dataset": "dataset/students",
+    "emotion_dataset": "dataset/emotions",
+    "student_list": "dataset/students.csv",
+    "face_model": "models/face_lbph.yml",
+    "label_map": "models/face_labels.json",
+    "emotion_model": "models/emotion_cnn.keras",
+    "attendance_dir": "attendance_records",
+    "reports_dir": "reports",
+    "log_file": "logs/app.log"
+  }
+}

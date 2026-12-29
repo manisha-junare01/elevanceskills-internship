@@ -1,0 +1,32 @@
+{
+  "trained_on": "2026-11-30T11:35:19",
+  "algorithm": "LBPH radius=1 neighbors=8 grid=8x8, grayscale + histogram equalization",
+  "students": {
+    "Student_001": 50,
+    "Student_002": 50,
+    "Student_003": 50,
+    "Student_004": 50,
+    "Student_005": 50,
+    "Student_006": 50,
+    "Student_007": 10
+  },
+  "total_images": 310,
+  "test_fraction": 0.2,
+  "random_split": {
+    "test_images": 62,
+    "accuracy": 1.0
+  },
+  "sequential_split": {
+    "test_images": 62,
+    "accuracy": 1.0
+  },
+  "unknown_test_images": 310,
+  "suggested_threshold": 30,
+  "suggested_threshold_far": 0.0064516129032258064,
+  "suggested_threshold_frr": 0.16129032258064513,
+  "threshold_in_settings": 50.0,
+  "notes": [
+    "Random split is optimistic: consecutive webcam images are near-duplicates.",
+    "Unknown faces here are other registered students, not strangers, captured in the same session and lighting."
+  ]
+}

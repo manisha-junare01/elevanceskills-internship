@@ -1,0 +1,10 @@
+attendance_env/
+.venv/
+__pycache__/
+*.pyc
+dataset/students/
+dataset/students.csv
+dataset/emotions/
+models/
+logs/
+attendance_records/
