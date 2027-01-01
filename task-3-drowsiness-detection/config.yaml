@@ -1,0 +1,9 @@
+person_confidence: 0.4
+face_confidence: 0.7
+sleep_threshold: 0.5      # P(closed eyes) at or above this = SLEEPING
+min_eye_distance: 12      # pixels; smaller faces are UNKNOWN
+video_frame_step: 3       # analyse every Nth frame
+drowsiness_weights: models/saved_weights/drowsiness.pt
+age_weights: models/saved_weights/age.pt
+yolo_weights: models/saved_weights/yolov8n.pt
+face_weights: models/saved_weights/yunet.onnx

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+dataset/raw/*
+dataset/drowsiness/**/*.png
+dataset/age_estimation/*.jpg
+models/saved_weights/*
+outputs/**/*
+!**/.gitkeep
+dataset/age_estimation/**
+!dataset/age_estimation/.gitkeep
+mrl.zip
+.venv-1/
