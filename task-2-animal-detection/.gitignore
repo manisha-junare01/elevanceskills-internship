@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.pt
+dataset/images/*/*
+dataset/labels/*/*
+dataset/*.cache
+dataset/data.yaml
+dataset/preview/
+outputs/*/*
+!**/.gitkeep

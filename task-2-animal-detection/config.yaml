@@ -1,0 +1,43 @@
+# Class order becomes the class ID. Names must match Open Images V7 spelling.
+classes:
+  - Lion
+  - Tiger
+  - Leopard
+  - Cheetah
+  - Fox
+  - Crocodile
+  - Cattle
+  - Deer
+  - Elephant
+  - Horse
+  - Rabbit
+  - Goat
+  - Sheep
+  - Zebra
+  - Giraffe
+
+# Classes listed here get RED boxes. All others get GREEN boxes.
+carnivorous:
+  - Lion
+  - Tiger
+  - Leopard
+  - Cheetah
+  - Fox
+  - Crocodile
+
+dataset:
+  # Maximum images downloaded per class in each split
+  max_per_class: {train: 400, val: 80, test: 80}
+
+training:
+  pretrained_weights: yolo26n.pt
+  epochs: 60
+  image_size: 640
+  batch: 8          # lower to 4 or 2 if you run out of memory
+  patience: 15
+  workers: 2
+
+detection:
+  model_path: models/best.pt
+  confidence: 0.35
+  image_size: 640
