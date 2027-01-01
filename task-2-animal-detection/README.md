@@ -16,7 +16,7 @@ Detects animals in images and videos using a fine-tuned YOLO26n model. Carnivore
 ## Dataset
 Subset of [Open Images V7](https://storage.googleapis.com/openimages/web/index.html), downloaded and converted to YOLO format with a custom Python script.
 
-**Download:** [Dataset on Google Drive](PASTE_DRIVE_LINK_HERE)
+**Download:** [Dataset on Google Drive] https://drive.google.com/drive/folders/1loppltii4BbOtcRqFBwocvHcYHaWZbH8
 
 | Split | Images | Boxes |
 |---|---|---|
