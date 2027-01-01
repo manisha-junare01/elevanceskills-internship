@@ -1,138 +1,95 @@
-# Animal Detection and Classification System
+# Task 2: Animal Detection and Classification System
 
-Detects animals in images and videos with a YOLO26n model that **you train**.
-Carnivores get red boxes and other animals get green boxes.
+Detects animals in images and videos using a fine-tuned YOLO26n model. Carnivores are shown with **red** boxes and other animals with **green** boxes. A Tkinter GUI shows previews, animal counts and a popup with the carnivore count.
 
-**Not included:** the dataset and the trained weights. You create both below.
+## Features
+- Multiple animal detection in images and videos
+- Species name and confidence score on each box
+- Total animal count and carnivore count
+- Start and stop controls for video detection
+- Saved output images, videos and CSV results
 
-## Animals
-Carnivores: Lion, Tiger, Leopard, Cheetah, Fox, Crocodile.
-Others: Cattle (cows), Deer, Elephant, Horse, Rabbit, Goat, Sheep, Zebra, Giraffe.
-Wolf is not used because it is not among this dataset's box classes.
+## Animal classes
+- **Carnivores:** Lion, Tiger, Leopard, Cheetah, Fox, Crocodile
+- **Others:** Cattle, Deer, Elephant, Horse, Rabbit, Goat, Sheep, Zebra, Giraffe
 
-## How it works
-1. `prepare_dataset.py` downloads labelled photos.
-2. `train_model.py` fine-tunes YOLO26n. This is **transfer learning**: training starts
-   from weights already trained on the general COCO dataset, then learns our 15 animals.
-   In your report, say "fine-tuned", not "trained from scratch".
-3. The GUI loads `models/best.pt`. YOLO finds each box and names the species.
-4. The name is looked up in `config.yaml` to decide if it is a carnivore.
+## Dataset
+Subset of [Open Images V7](https://storage.googleapis.com/openimages/web/index.html), downloaded and converted to YOLO format with a custom Python script.
 
-## 1. Requirements
-- Windows 10 or 11, **Python 3.11 (64-bit)**: https://www.python.org/downloads/
-  Tick "Add python.exe to PATH" and keep "tcl/tk" selected.
-- Internet, and several GB of free disk space.
-- An NVIDIA GPU is strongly recommended for training. CPU works but is very slow.
+**Download:** [Dataset on Google Drive](PASTE_DRIVE_LINK_HERE)
 
-## 2. Set up (PowerShell)
-Extract the ZIP, open the `Animal_Detection_System` folder, then:
+| Split | Images | Boxes |
+|---|---|---|
+| Train | 5815 | 10694 |
+| Validation | 619 | 975 |
+| Test | 1022 | 1687 |
 
-    py -3.11 -m venv .venv
-    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-    .\.venv\Scripts\Activate.ps1
-    python -m pip install --upgrade pip
-    pip install -r requirements.txt
+## Model
+YOLO26n with transfer learning: COCO-pretrained weights were fine-tuned on the 15 classes.
 
-Run the two activation lines again each time you open a new PowerShell window.
+- Epochs: 1
+- Image size: 640
+- Batch size: 8
+- Hardware: Intel Core i5-1235U CPU
+- Training time: 1.85 hours
+- Trained weights: `models/best.pt`
 
-**NVIDIA GPU only:** get the matching command from
-https://pytorch.org/get-started/locally/ and run it with `--upgrade --force-reinstall`.
-Then check (it should print True):
+## Test results
+| Precision | Recall | mAP50 | mAP50-95 |
+|---|---|---|---|
+| 0.534 | 0.581 | 0.585 | 0.405 |
 
-    python -c "import torch; print(torch.cuda.is_available())"
+Per-class results and confusion matrices are in `outputs/results/test/`.
 
-## 3. Download and prepare the dataset
+## Setup (Windows PowerShell, Python 3.11)
+```powershell
+git clone https://github.com/manisha-junare01/elevanceskills-internship.git
+cd elevanceskills-internship\task-2-animal-detection
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
-    python training/prepare_dataset.py
-    python training/prepare_dataset.py --verify
+## Run the application
+The trained model is included, so the dataset is not needed to run the app.
+```powershell
+python run.py
+```
 
-The first run also downloads large annotation files, so be patient.
-Open `dataset/preview` and check that the boxes sit on the animals.
-More detail is in `dataset/README.md`.
+## Train and evaluate
+Extract `dataset.zip` into this folder, or download the data again:
+```powershell
+python training/prepare_dataset.py
+```
+Then run:
+```powershell
+python training/train_model.py --epochs 1
+python training/validate_model.py
+python training/test_model.py
+```
+Training overwrites `models/best.pt`.
 
-## 4. Train
-
-Quick trial first (1 epoch, only to see that everything works; accuracy will be poor):
-
-    python training/train_model.py --epochs 1
-
-Real training:
-
-    python training/train_model.py
-    python training/train_model.py --device 0    # force NVIDIA GPU
-    python training/train_model.py --batch 4     # if out of memory
-
-Result: `models/best.pt`. Every run overwrites it. Graphs are in `outputs/results/train*`.
-
-**No GPU?** Use Google Colab: upload the project folder (with the dataset) to Drive,
-choose a GPU runtime, `cd` into the folder, run `pip install ultralytics` and
-`python training/train_model.py`, then download `models/best.pt` to your laptop.
-
-## 5. Validate and test
-
-    python training/validate_model.py
-    python training/test_model.py
-    python training/test_model.py --image "C:\path\to\photo.jpg"
-
-Each split evaluation writes `metrics.csv`, a confusion matrix and curves to
-`outputs/results/val*` or `test*`.
-
-| Metric | Simple meaning |
+## Project structure
+| Folder | Contents |
 |---|---|
-| Precision | Of the boxes the model drew, how many were right |
-| Recall | Of the real animals, how many it found |
-| mAP50 | Overall score when a box must overlap the truth by at least 50% |
-| mAP50-95 | Stricter score averaged over tighter overlaps |
+| `src/` | GUI, detection, image and video processing |
+| `training/` | Dataset preparation, training, validation, testing |
+| `models/` | Trained model |
+| `outputs/results/test/` | Test metrics and graphs |
+| `screenshots/` | Application screenshots |
 
-Report your **test** numbers.
-
-## 6. Run the application
-
-    python run.py
-
-**Image:** Upload Image, then Detect Animals. A popup shows the carnivore count.
-Saved to `outputs/images`, with a CSV of detections in `outputs/results`.
-
-**Video:** Upload Video, then Start Video Detection. Stop ends early. A popup follows.
-Saved to `outputs/videos` (no sound).
-
-**About video counts:** the numbers on screen are for the **current frame**.
-The popup shows the **highest count in any single frame**. There is no tracking,
-so these are not counts of unique animals. On a slow PC the preview plays slower.
-
-## 7. Screenshots for your report
-Press `Win + Shift + S` and save these into `screenshots/`:
-main window, image result, popup, video running, confusion matrix, training graphs.
-
-## 8. Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| `py` not recognised | Reinstall Python 3.11 with the launcher and PATH enabled |
-| Activate.ps1 is blocked | Run the `Set-ExecutionPolicy` line above |
-| `No module named ...` | Activate `.venv`, then `pip install -r requirements.txt` |
-| Trained model not found | Finish step 4 |
-| Out of memory or paging file error | `--batch 2`, or set `workers: 0` in `config.yaml` |
-| custom Python script database error | Update Microsoft Visual C++ Redistributable, restart, retry |
-| Download stops | Run the script again; finished files are reused |
-| Animals missed | Lower `confidence` in `config.yaml`, or train with more images |
-| Wrong boxes | Raise `confidence` |
-| Output video will not open | Play it with VLC |
+## Screenshots
+![Main window](screenshots/01_main_window.png)
+![Carnivore detection](screenshots/02_carnivore.png)
+![Multiple animals](screenshots/04_multiple.png)
+![Popup](screenshots/05_popup.png)
+![Video detection](screenshots/06_video.png)
 
 ## Limitations
-- Only the 15 listed animals are learned. Others may be missed or mislabelled.
-- Class balance and image variety affect accuracy.
-- Do not use it for safety-critical wildlife warnings.
+- Trained for only 1 epoch, so accuracy is moderate.
+- Cattle, Goat and Tiger have the weakest results.
+- Only the 15 listed animals are supported.
+- Video counts are per frame, not unique animals.
 
-## Files
-| File | Job |
-|---|---|
-| `src/gui.py` | Window, buttons, previews, popups |
-| `src/detector.py`, `detector_types.py` | Loads your model, returns boxes |
-| `src/image_processor.py` | Draws boxes, processes images |
-| `src/video_processor.py` | Background video thread |
-| `src/animal_config.py`, `animal_classifier.py` | Carnivore rules and counts |
-| `src/utils.py` | Paths, config, file helpers |
-| `training/` | Dataset, training, validation, testing |
-
-Ultralytics is licensed under AGPL-3.0; check its terms before reusing this commercially.
+## Licence note
+Ultralytics YOLO is licensed under AGPL-3.0.
