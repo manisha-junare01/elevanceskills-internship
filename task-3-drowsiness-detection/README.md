@@ -1,84 +1,85 @@
-# AI-Based Drowsiness Detection and Age Prediction System
+# Task 3: Drowsiness Detection and Age Prediction
 
-Pipeline: YOLOv8n (people) -> YuNet (face, eyes) -> your eye model (AWAKE/SLEEPING)
-and your age model.
+Detects people in images and videos, marks each as AWAKE or SLEEPING, estimates age and shows a pop-up with the sleeping people and their ages. Built with Python, PyTorch, OpenCV, YOLOv8 and Tkinter.
 
-## Setup (Windows 11, Python 3.11 64-bit from python.org)
-Open the project folder in VS Code, then open a PowerShell terminal.
+## Features
+- Multiple people in one image or video frame
+- Red box: sleeping. Green box: awake. Yellow box: eyes not readable
+- Total, sleeping and awake counts with estimated age
+- Image and video upload GUI
+
+## How it works
+| Step | Model | Training |
+|---|---|---|
+| Person detection | YOLOv8n | Pretrained (COCO) |
+| Face and eye location | OpenCV YuNet | Pretrained |
+| Awake or sleeping | MobileNetV3-Small | Fine-tuned from ImageNet weights on MRL Eye |
+| Age estimation | MobileNetV3-Small | Fine-tuned from ImageNet weights on UTKFace |
+
+## Screenshots
+
+### GUI home
+![GUI home](screenshots/01_gui_home.png)
+
+### Awake
+![Awake result](screenshots/02_awake_result.png)
+
+### Sleeping with pop-up
+![Sleeping result](screenshots/03_sleeping_result.png)
+
+### Group
+![Group result](screenshots/04_group_result.png)
+
+### Video detection
+![Video result](screenshots/05_video_result.png)
+
+### Video pop-up
+![Video pop-up](screenshots/06_video_popup.png)
+
+## Results
+Drowsiness test set (1,411 images: 69 awake, 1,342 sleeping):
+
+| Metric | Value |
+|---|---|
+| Accuracy | 89.16% |
+| Precision (sleeping) | 95.84% |
+| Recall (sleeping) | 92.62% |
+| F1 (sleeping) | 94.20% |
+| Recall (awake) | 21.74% |
+| Balanced accuracy | 57.18% |
+
+| True / Predicted | Awake | Sleeping |
+|---|---|---|
+| Awake | 15 | 54 |
+| Sleeping | 99 | 1243 |
+
+Age estimation test MAE: **10.32 years** (1-epoch run).
+
+## Setup and run (Windows PowerShell, Python 3.11)
 ```powershell
 py -3.11 -m venv .venv
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
 pip install -r requirements.txt
-```
-
-## Datasets
-```powershell
-curl.exe -L -o mrl.zip http://mrl.cs.vsb.cz/data/eyedataset/mrlEyes_2018_01.zip
-Expand-Archive mrl.zip -DestinationPath dataset\raw
-python -m training.prepare_dataset
-```
-The script prints the class counts for each split. Verify that all six appear.
-Splits are by person (about 70/15/15 of people, so image percentages differ).
-Images are resized to 96x96 during loading.
-
-For age, download UTKFace from https://susanqq.github.io/UTKFace/ (Aligned&Cropped), then:
-```powershell
-tar -xzf "$HOME\Downloads\UTKFace.tar.gz" -C dataset\age_estimation
-```
-
-## Train, validate, test
-Run all commands from the project folder.
-```powershell
-python -m training.train_drowsiness_model --epochs 8
-python -m training.evaluate_drowsiness_model --split val
-python -m training.evaluate_drowsiness_model --split test
-$img = (Get-ChildItem dataset\drowsiness\test\sleeping\*.png | Select-Object -First 1).FullName
-python -m training.test_drowsiness_model $img
-python -m training.train_age_model --epochs 10
-```
-Training on a CPU can take hours. The first run needs internet.
-
-## Run
-```powershell
 python run.py
 ```
-- Image: Upload Image, then Detect Image. Results go to `outputs/images` and `outputs/results`.
-- Video: Upload Video, then Start Video Detection. Output goes to `outputs/videos` (no audio).
-- Screenshots: press Win+Shift+S and save into `screenshots/`. Capture an awake case,
-  a sleeping case, a group, a video, and the evaluation output.
 
-## What the results mean
-- RED = sleeping, GREEN = awake, YELLOW = unknown (face or eyes not readable).
-  Total = sleeping + awake + unknown.
-- SLEEPING means "eyes closed in this frame". A blink can count. It is not a medical or safety test.
-- Video counts are for the current frame. The final popup shows the frame with most sleeping
-  people. There is no tracking, so these are not unique people.
-- Far, turned, covered or dark faces may be missed. Sunglasses hide eyes.
-- MRL is infrared, so accuracy on normal colour photos will likely be lower than test accuracy.
-
-## Troubleshooting
-- `py -3.11` not found: install Python 3.11, reopen VS Code.
-- `No module named src`: run commands from the project folder.
-- Missing .pt file: train that model first.
-- yunet.onnx error: delete it, download manually from
-  https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
-  and save as `models\saved_weights\yunet.onnx`.
-- Torch install error: use 64-bit Python.
-- Too slow video: raise `video_frame_step` in config.yaml.
-
-## GitHub
-Create an empty repository, then:
+## Train and evaluate
+Download the datasets first (see `dataset/README.md`).
 ```powershell
-git init
-git add .
-git commit -m "Drowsiness detection project"
-git branch -M main
-git remote add origin https://github.com/YOUR_NAME/YOUR_REPO.git
-git push -u origin main
+python -m training.prepare_dataset
+python -m training.train_drowsiness_model --epochs 8
+python -m training.evaluate_drowsiness_model --split test
+python -m training.train_age_model --epochs 10
 ```
-Datasets and weights are excluded by .gitignore. Ultralytics is AGPL-3.0 licensed.
 
-## Status
-No model has been trained or accuracy measured by the project author. Record your own results.
+## Limitations
+- The test set is strongly imbalanced, and awake eyes are often misclassified on it. Accuracy alone is misleading.
+- Age estimates are rough.
+- MRL Eye images are infrared, so colour photos may behave differently.
+- A blink can be counted as sleeping. Video counts are per frame, without tracking.
+- Small, turned, covered or dark faces may be missed.
+- The task is meant for people in a vehicle; the system has not been validated in real driving conditions.
+
+## Datasets
+- [MRL Eye Dataset](https://mrl.cs.vsb.cz/eyedataset.html)
+- [UTKFace](https://susanqq.github.io/UTKFace/), downloaded from a [Kaggle mirror](https://www.kaggle.com/datasets/jangedoo/utkface-new), non-commercial research only
