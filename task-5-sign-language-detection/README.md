@@ -22,7 +22,7 @@ It does not recognize other signs or full sentences.
 3. **Words:** an LSTM trained in this project classifies the movement over 30 frames.
 
 ## Dataset
-**Download:** [Dataset on Google Drive](<DRIVE_LINK>)
+**Download:** [Dataset on Google Drive](https://drive.google.com/drive/folders/14e_mGeLniQRIn89Y9KlPJxj9-chL2YXU)
 
 | Data | Source |
 |---|---|
@@ -39,12 +39,19 @@ Split: 70% train, 15% validation, 15% test.
 |---|---|---|---|
 | 97.19% | 0.957 | 0.955 | 0.952 |
 
-Precision, recall and F1 are macro averages.
-
-### Words (60 epochs, <SAMPLES> samples)
+### Words (60 epochs, 14 samples)
 | Accuracy | Precision | Recall | F1 |
 |---|---|---|---|
-| <ACCURACY> | <PRECISION> | <RECALL> | <F1> |
+| 92.86% | 0.950 | 0.938 | 0.937 |
+
+Precision, recall and F1 are macro averages.
+
+| Word | Precision | Recall | F1 | Samples |
+|---|---|---|---|---|
+| Hello | 0.800 | 1.000 | 0.889 | 4 |
+| No | 1.000 | 1.000 | 1.000 | 3 |
+| Thank You | 1.000 | 0.750 | 0.857 | 4 |
+| Yes | 1.000 | 1.000 | 1.000 | 3 |
 
 ![Letters confusion matrix](outputs/results/letters_test_confusion.png)
 ![Words confusion matrix](outputs/results/words_test_confusion.png)
@@ -52,7 +59,7 @@ Precision, recall and F1 are macro averages.
 ## Setup (Windows, Python 3.11)
 ```powershell
 git clone https://github.com/manisha-junare01/elevanceskills-internship.git
-cd elevanceskills-internship\task-5-sign-language
+cd elevanceskills-internship\task-5-sign-language-detection
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -100,7 +107,7 @@ Change `start_time` and `end_time` in `config.yaml` (24-hour clock).
 
 ## Limitations
 - Only 12 letters and 4 words. No hand was detected often enough for the other letters.
-- Word data is very small.
-- Letter photos come from similar conditions, so webcam accuracy can be lower than test accuracy.
+- The word test set has only 14 samples, so the word accuracy is not very reliable.
+- Training and test samples come from similar conditions, so real webcam accuracy can be lower.
 - Face and body position are not used.
 - Self-recorded signs may not work as well for other people.
