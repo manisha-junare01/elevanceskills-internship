@@ -1,0 +1,9 @@
+paths:
+  emotion_data: dataset/emotion
+  age_data: dataset/age
+  emotion_weights: models/emotion_model/emotion_cnn.pt
+  age_weights: models/age_model/age_resnet18.pt
+  results: outputs/results
+  images: outputs/images
+emotion: {epochs: 40, batch_size: 64, lr: 0.001}
+age: {epochs: 15, batch_size: 32, lr: 0.0001}
