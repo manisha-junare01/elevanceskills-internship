@@ -1,0 +1,7 @@
+class,precision,recall,f1,samples
+Hello,0.800,1.000,0.889,4
+No,1.000,1.000,1.000,3
+Thank You,1.000,0.750,0.857,4
+Yes,1.000,1.000,1.000,3
+accuracy,0.9286
+macro_average,0.950,0.938,0.937

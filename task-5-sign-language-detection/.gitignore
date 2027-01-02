@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.zip
+*.task
+dataset/raw/*/*
+dataset/train/*.npz
+dataset/validation/*.npz
+dataset/test/*.npz
+outputs/images/*
+!**/.gitkeep

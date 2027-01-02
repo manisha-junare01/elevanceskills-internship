@@ -1,0 +1,5 @@
+"""Final score on the unseen test split.  python training/test_model.py --task letters"""
+from evaluate_model import main
+
+if __name__ == "__main__":
+    main("test")

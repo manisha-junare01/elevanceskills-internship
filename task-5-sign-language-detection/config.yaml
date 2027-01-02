@@ -1,0 +1,18 @@
+access:
+  start_time: "18:00"   # 24-hour clock, this computer's local time
+  end_time: "22:00"     # detection is allowed from start_time up to end_time
+
+# Words to use (a folder with the same name must exist in dataset/raw/words)
+words: ["Hello", "Thank You", "Yes", "No", "Please", "Sorry", "Help", "Stop", "Good", "Bad", "I", "You", "Love"]
+
+training:
+  letter_epochs: 30
+  word_epochs: 60
+  letter_images_per_class: 300   # lower = faster landmark extraction
+
+prediction:
+  letter_threshold: 0.70
+  word_threshold: 0.60
+  stable_frames: 8       # same letter needed this many frames in a row
+  sequence_length: 30
+  camera_index: 0
